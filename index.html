@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Portfólio de ilustração da Cloudy — emotes, personagens e desenhos autorais.">
+  <title>Cloudy — Ilustração</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #77727a;
+      --pink: #ee83d7;
+      --paper: #fff;
+      --grid: rgba(25, 25, 25, .07);
+      --line: rgba(25, 25, 25, .14);
+      --page-width: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 72px 72px;
+      font-family: "Poppins", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .page-shell { min-height: 100vh; overflow: hidden; }
+    .topbar {
+      width: min(var(--page-width), calc(100% - 48px));
+      margin: 0 auto;
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 17px; font-weight: 800; letter-spacing: -.8px; line-height: 1.1; }
+    .brand span { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-top: 5px; }
+    .nav { display: flex; align-items: center; gap: 30px; font-size: 12px; font-weight: 700; }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover { color: #bd4ca7; }
+    .nav .contact { border: 1px solid var(--ink); padding: 10px 16px; border-radius: 999px; }
+    .hero {
+      width: min(var(--page-width), calc(100% - 48px));
+      margin: 0 auto;
+      padding: 94px 0 76px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: end;
+      gap: 36px;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #6f6870; }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--pink); }
+    h1 { margin: 20px 0 16px; max-width: 720px; font-size: clamp(48px, 7.4vw, 92px); line-height: .98; letter-spacing: -6px; font-weight: 800; }
+    h1 .accent { color: #d95ec0; }
+    .hero-copy { max-width: 350px; justify-self: end; padding-bottom: 7px; }
+    .hero-copy p { margin: 0 0 20px; color: #5f5a61; font-size: 13px; line-height: 1.9; }
+    .scroll-link { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; }
+    .scroll-link span { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--ink); border-radius: 50%; font-size: 15px; }
+    .section {
+      width: min(var(--page-width), calc(100% - 48px));
+      margin: 0 auto;
+      padding: 45px 0 100px;
+      scroll-margin-top: 30px;
+    }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; }
+    .section-index { color: #a29ba3; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+    h2 { margin: 7px 0 0; font-size: clamp(29px, 4vw, 43px); line-height: 1.1; letter-spacing: -2px; font-weight: 800; }
+    .section-heading p { margin: 0; white-space: nowrap; color: var(--muted); font-size: 11px; line-height: 1.8; text-align: right; }
+    .gallery {
+      position: relative;
+      min-height: 490px;
+      padding: 26px;
+      border: 1.5px solid var(--pink);
+      border-radius: 24px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 8px 8px 0 rgba(238,131,215,.14);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .art-stage {
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+      background: #faf9fb;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    .art-stage img {
+      display: block;
+      width: 100%;
+      height: 430px;
+      object-fit: contain;
+      transition: opacity .18s ease, transform .35s ease;
+    }
+    .art-info { padding: 20px 22px 20px 0; }
+    .art-count { color: #a49ba4; font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+    .art-info h3 { margin: 13px 0 10px; font-size: clamp(25px, 3.2vw, 38px); line-height: 1.1; letter-spacing: -1.8px; }
+    .art-info p { max-width: 310px; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .art-tag { display: inline-block; margin-top: 13px; padding: 7px 12px; border: 1px solid #f2b6e6; border-radius: 999px; color: #a64d92; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .gallery-controls[hidden] { display: none; }
+    .gallery-controls { display: flex; align-items: center; gap: 10px; margin-top: 30px; }
+    .arrow {
+      width: 43px; height: 43px; border: 1px solid #242124; border-radius: 50%;
+      display: grid; place-items: center; background: white; cursor: pointer;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .arrow:hover { background: var(--ink); color: white; transform: translateY(-2px); }
+    .arrow:focus-visible, a:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+    .dots { display: flex; gap: 6px; margin-left: 8px; }
+    .dot { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 10px; background: #d8d2d8; cursor: pointer; transition: width .2s, background .2s; }
+    .dot.active { width: 22px; background: var(--pink); }
+    .personal { padding-top: 15px; }
+    .personal-panel {
+      min-height: 220px; border: 1px solid var(--line); border-radius: 22px;
+      background: rgba(255,255,255,.84); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 35px;
+    }
+    .sketch-icon { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--pink); border-radius: 14px; color: #c45bac; font-size: 22px; transform: rotate(-6deg); }
+    .personal-panel h3 { margin: 17px 0 6px; font-size: 20px; letter-spacing: -.7px; }
+    .personal-panel p { max-width: 380px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    footer {
+      width: min(var(--page-width), calc(100% - 48px)); margin: 0 auto;
+      padding: 24px 0 32px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 15px; color: #77717a;
+      font-size: 10px; font-weight: 600;
+    }
+    @media (max-width: 700px) {
+      .topbar { width: calc(100% - 32px); min-height: 72px; }
+      .nav { gap: 13px; font-size: 10px; }
+      .nav .contact { padding: 8px 11px; }
+      .hero { width: calc(100% - 36px); padding: 72px 0 54px; grid-template-columns: 1fr; gap: 20px; }
+      h1 { letter-spacing: -3.5px; }
+      .hero-copy { justify-self: start; max-width: 440px; }
+      .section { width: calc(100% - 32px); padding: 35px 0 70px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .section-heading p { text-align: left; white-space: normal; }
+      .gallery { grid-template-columns: 1fr; padding: 13px; gap: 12px; }
+      .art-stage { min-height: 330px; }
+      .art-stage img { height: 330px; }
+      .art-info { padding: 15px 12px 18px; }
+      .art-info h3 { margin-top: 8px; }
+      .gallery-controls { margin-top: 20px; }
+      footer { width: calc(100% - 32px); flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+<div class="page-shell">
+  <header class="topbar">
+    <a class="brand" href="#inicio">CLOUDY<span>Ilustração & gatitos</span></a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#comercial">Comercial</a>
+      <a href="#caseiros">Caseiros</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div>
+        <h1>Conheça os meus<br><span class="accent">trabalhos.</span></h1>
+      </div>
+      <div class="hero-copy">
+        <p>Oi, eu sou a Cloudy, tenho 17 anos e sou apaixonada por gatitos. Aqui reúno meus personagens, ideias e ilustrações — dos projetos comerciais aos desenhos feitos por diversão.</p>
+        <a class="scroll-link" href="#comercial"><span>↓</span> Conheça meus trabalhos</a>
+      </div>
+    </section>
+
+    <section class="section" id="comercial">
+      <div class="section-heading">
+        <div><div class="section-index">01 / PORTFÓLIO</div><h2>Trabalhos comerciais<span class="accent">.</span></h2></div>
+        <p>Ilustrações desenvolvidas para projetos, marcas e clientes.</p>
+      </div>
+
+      <div class="gallery" id="galeriaComercial" aria-label="Galeria de trabalhos comerciais">
+        <div class="art-stage"><img class="art-image" src="assets/emote-01.webp" alt="Gato branco de terno tomando café em uma caneca do After Effects, com cara de cansado"></div>
+        <div class="art-info">
+          <div class="art-count art-count-text">EMOTE 01 — 11</div>
+          <h3 class="art-title">Coffee Cat</h3>
+          <p class="art-description">Mais amargo que café sem açúcar, é editar vídeo.</p>
+          <span class="art-tag">Ilustração · Emote</span>
+          <div class="gallery-controls">
+            <button class="arrow" data-prev aria-label="Ilustração anterior">←</button>
+            <button class="arrow" data-next aria-label="Próxima ilustração">→</button>
+            <div class="dots" data-dots aria-label="Selecionar ilustração"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section personal" id="caseiros">
+      <div class="section-heading">
+        <div><div class="section-index">02 / EXPERIMENTOS</div><h2>Desenhos caseiros<span class="accent">.</span></h2></div>
+        <p>Um cantinho para estudos, ideias espontâneas e desenhos pessoais.</p>
+      </div>
+      <div class="gallery" id="galeriaCaseira" aria-label="Galeria de desenhos caseiros">
+        <div class="art-stage"><img class="art-image" src="assets/caseiro-01.webp" alt="Desenho a lápis de uma personagem estilo anime em movimento, cercada por frases escritas à mão"></div>
+        <div class="art-info">
+          <div class="art-count art-count-text">DESENHO 01 — 01</div>
+          <h3 class="art-title">aleatorio 2</h3>
+          <p class="art-description">abuba</p>
+          <span class="art-tag">Desenho · Lápis</span>
+          <div class="gallery-controls">
+            <button class="arrow" data-prev aria-label="Desenho anterior">←</button>
+            <button class="arrow" data-next aria-label="Próximo desenho">→</button>
+            <div class="dots" data-dots aria-label="Selecionar desenho"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 Cloudy · Portfólio de ilustração</span><span>Feito com carinho e muitos gatitos ✳</span></footer>
+</div>
+
+<script>
+  const artworks = [
+    {
+      src: "assets/emote-01.webp",
+      alt: "Gato de terno tomando café em uma caneca do After Effects, com cara de cansado",
+      title: "Coffee Cat",
+      description: "Mais amargo que café sem açúcar, é editar vídeo."
+    },
+    {
+      src: "assets/emote-02.webp",
+      alt: "Gato de terno com sorriso confiante e as mãos entrelaçadas",
+      title: "Temos um acordo?",
+      description: "Esse gatito está prestes a te convencer a contratar o meu serviço."
+    },
+    {
+      src: "assets/emote-03.webp",
+      alt: "Gato de terno de braços cruzados apontando com cara de desconfiança",
+      title: "Filósofo Socats",
+      description: "Gatos são fofos porque são gatos, ou eles são gatos porque são fofos?"
+    },
+    {
+      src: "assets/emote-04.webp",
+      alt: "Gato de terno com óculos na testa lendo um papel com expressão séria",
+      title: "Lendo o contrato",
+      description: "Sempre leia um contrato com atenção, mesmo as letras miaudas."
+    },
+    {
+      src: "assets/emote-05.webp",
+      alt: "Gato de terno com sorriso malicioso segurando um maço de dinheiro",
+      title: "Dinheiro MUAHAHAHAHAH",
+      description: "Esse gato mercenário está pronto para comprar um mercado inteiro de Whiskas."
+    },
+    {
+      src: "assets/emote-06.webp",
+      alt: "Gato de terno de corpo inteiro apontando para frente com a boca bem aberta",
+      title: "Ele está chogato",
+      description: "Não podemos ignorar o elefante na sala."
+    },
+    {
+      src: "assets/emote-07.webp",
+      alt: "Gato de terno com a cabeça grande e deformada, boca aberta em choque",
+      title: "Tá certo isso?",
+      description: "Não acredito nisso que estou vendo."
+    },
+    {
+      src: "assets/emote-08.webp",
+      alt: "Gato de terno sentado fazendo sinal de positivo com a mão grande",
+      title: "Joia",
+      description: "Tudo joia aqui."
+    },
+    {
+      src: "assets/emote-09.webp",
+      alt: "Gato de terno levantando uma barra com anilhas do After Effects e do Premiere",
+      title: "Criando miausculos",
+      description: "Ficando forte para editar todos os vídeos do mundo."
+    },
+    {
+      src: "assets/emote-10.webp",
+      alt: "Gato de terno com olhos brilhantes e as mãos juntas em sinal de pedido",
+      title: "Pufavo",
+      description: "Vai negar um prato de comida pa mim?"
+    },
+    {
+      src: "assets/emote-11.webp",
+      alt: "Gato de terno sorrindo com a boca aberta e as mãos abertas em gesto animado",
+      title: "Six Seven",
+      description: "20 + 20 + 20 + 7 assim é muito fácil professor, é six seven."
+    }
+  ];
+  const homeArtworks = [
+    {
+      src: "assets/1c.jpg",
+      alt: "Desenho a lápis de uma personagem estilo anime em movimento, cercada por frases escritas à mão",
+      title: "Abraço",
+      description: "Sinta-se abraçadao"
+    },
+    {
+      src: "assets/2c.jpg",
+      alt: "Desenho a lápis de duas personagens de fantasia com orelhas pontudas e chifres, com os nomes escritos ao lado",
+      title: "Aura",
+      description: "aura da porra"
+    },
+     {
+      src: "assets/3c.jpg",
+      alt: "Desenho a lápis de duas personagens de fantasia com orelhas pontudas e chifres, com os nomes escritos ao lado",
+      title: "basquete",
+      description: "basquete foda"
+    },
+   
+     {
+      src: "assets/4c.jpg",
+      alt: "Desenho a lápis de duas personagens de fantasia com orelhas pontudas e chifres, com os nomes escritos ao lado",
+      title: "Akira",
+      description: "Akira está sem camisa"
+    },
+    
+  ];
+
+  function initGallery(root, items, label) {
+    let current = 0;
+    const image = root.querySelector(".art-image");
+    const title = root.querySelector(".art-title");
+    const description = root.querySelector(".art-description");
+    const count = root.querySelector(".art-count-text");
+    const dots = root.querySelector("[data-dots]");
+    const pad = n => String(n).padStart(2, "0");
+
+    function renderDots() {
+      dots.innerHTML = "";
+      items.forEach((art, index) => {
+        const dot = document.createElement("button");
+        dot.className = "dot" + (index === current ? " active" : "");
+        dot.setAttribute("aria-label", `Ver ilustração ${index + 1}`);
+        dot.addEventListener("click", () => show(index));
+        dots.appendChild(dot);
+      });
+    }
+    function show(index) {
+      current = (index + items.length) % items.length;
+      const art = items[current];
+      image.style.opacity = "0";
+      window.setTimeout(() => {
+        image.src = art.src;
+        image.alt = art.alt;
+        title.textContent = art.title;
+        description.textContent = art.description;
+        count.textContent = `${label} ${pad(current + 1)} — ${pad(items.length)}`;
+        image.style.opacity = "1";
+      }, 120);
+      renderDots();
+    }
+    root.querySelector("[data-prev]").addEventListener("click", () => show(current - 1));
+    root.querySelector("[data-next]").addEventListener("click", () => show(current + 1));
+    if (items.length < 2) root.querySelector(".gallery-controls").hidden = true;
+    renderDots();
+    return { prev: () => show(current - 1), next: () => show(current + 1), single: items.length < 2 };
+  }
+
+  const galleries = [
+    { root: document.getElementById("galeriaComercial"), items: artworks, label: "EMOTE" },
+    { root: document.getElementById("galeriaCaseira"), items: homeArtworks, label: "DESENHO" }
+  ];
+  let hovered = null;
+  galleries.forEach(g => {
+    g.api = initGallery(g.root, g.items, g.label);
+    g.root.addEventListener("mouseenter", () => { hovered = g; });
+    g.root.addEventListener("mouseleave", () => { hovered = null; });
+  });
+  document.addEventListener("keydown", event => {
+    const g = hovered || galleries[0];
+    if (g.api.single) return;
+    if (event.key === "ArrowLeft") g.api.prev();
+    if (event.key === "ArrowRight") g.api.next();
+  });
+</script>
+</body>
+</html>
